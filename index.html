@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pizzería "LA REBANADOTA" </title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+  
+    :root {
+      --rojo:       #C0392B;
+      --rojo-oscuro:#922B21;
+      --dorado:     #F0A500;
+      --crema:      #FFF8F0;
+      --oscuro:     #1A0A00;
+      --gris:       #5D4037;
+      --blanco:     #FFFFFF;
+    }
+    #loader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #1A0A00;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity .6s ease;
+}
+#loader-overlay.oculto {
+  opacity: 0;
+  pointer-events: none;
+}
+.loader-pizza {
+  font-size: 5rem;
+  animation: girar 1.2s linear infinite;
+  margin-bottom: 20px;
+}
+@keyframes girar {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.loader-texto {
+  font-family: 'Playfair Display', serif;
+  color: #F0A500;
+  font-size: 1.4rem;
+  letter-spacing: 3px;
+  animation: pulso 1.2s ease-in-out infinite;
+}
+@keyframes pulso {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .4; }
+}
+.loader-barra-wrap {
+  margin-top: 24px;
+  width: 200px;
+  height: 4px;
+  background: rgba(255,255,255,.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.loader-barra {
+  height: 100%;
+  width: 0%;
+  background: #C0392B;
+  border-radius: 4px;
+  animation: cargar 2s ease forwards;
+}
+@keyframes cargar {
+  to { width: 100%; }
+}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--crema);
+      color: var(--oscuro);
+      overflow-x: hidden;
+    }
+ 
+    .marquesina {
+      background: linear-gradient(90deg, var(--rojo-oscuro), var(--rojo), var(--rojo-oscuro));
+      color: var(--dorado);
+      padding: 10px 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquesina-track {
+      display: inline-block;
+      animation: marquee 20s linear infinite;
+    }
+    @keyframes marquee {
+      0%   { transform: translateX(100vw); }
+      100% { transform: translateX(-100%); }
+    }
+ 
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--oscuro);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--dorado);
+      padding: 14px 0;
+      text-shadow: 0 0 10px rgba(240,165,0,0.4);
+    }
+    .nav-links { display: flex; list-style: none; gap: 4px; }
+    .nav-links a {
+      display: block;
+      padding: 18px 14px;
+      color: var(--blanco);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      position: relative;
+      transition: color .3s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 10px; left: 14px; right: 14px;
+      height: 2px;
+      background: var(--dorado);
+      transform: scaleX(0);
+      transition: transform .3s;
+    }
+    .nav-links a:hover { color: var(--dorado); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 14px 0; }
+    .hamburger span { display: block; width: 25px; height: 3px; background: var(--blanco); border-radius: 2px; transition: all .3s; }
+ 
+    .hero {
+      min-height: 92vh;
+      background: linear-gradient(160deg, rgba(26,10,0,.85) 40%, rgba(192,57,43,.6) 100%),
+                  url('fotos varias/horno-pizza-portada.jpg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 20px;
+      position: relative;
+    }
+    .hero-badge {
+      background: var(--dorado);
+      color: var(--oscuro);
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 20px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      animation: fadeUp .8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      color: var(--blanco);
+      line-height: 1.05;
+      text-shadow: 0 4px 30px rgba(0,0,0,.6);
+      animation: fadeUp 1s .2s ease both;
+    }
+    .hero h1 span { color: var(--dorado); }
+    .hero p {
+      margin-top: 20px;
+      max-width: 560px;
+      color: rgba(255,255,255,.85);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      animation: fadeUp 1s .4s ease both;
+    }
+    .hero-btn {
+      margin-top: 36px;
+      display: inline-block;
+      background: var(--rojo);
+      color: var(--blanco);
+      padding: 16px 44px;
+      border-radius: 100px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: background .3s, transform .3s;
+      animation: fadeUp 1s .6s ease both;
+    }
+    .hero-btn:hover { background: var(--dorado); color: var(--oscuro); transform: scale(1.05); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    section { padding: 90px 40px; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      text-align: center;
+      margin-bottom: 12px;
+      color: var(--oscuro);
+    }
+    .section-title span { color: var(--rojo); }
+    .divider {
+      width: 70px; height: 4px;
+      background: var(--dorado);
+      border-radius: 4px;
+      margin: 0 auto 50px;
+    }
+ 
+    #quienes {
+      background: var(--blanco);
+    }
+    .quienes-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+    .alumno-foto-wrap {
+      text-align: center;
+    }
+    .alumno-foto {
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--dorado);
+      box-shadow: 0 8px 30px rgba(0,0,0,.2);
+      background: #ddd url('fotos varias/foto mia personal.png') center/cover;
+    }
+    .alumno-nombre {
+      margin-top: 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--rojo);
+    }
+    .alumno-carnet { font-size: .9rem; color: var(--gris); margin-top: 4px; }
+    .quienes-texto p { font-size: 1.05rem; line-height: 1.8; margin-bottom: 16px; color: var(--gris); }
+ 
+
+    #mision { background: var(--crema); }
+    .mv-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+    .mv-card {
+      background: var(--blanco);
+      border-radius: 16px;
+      padding: 36px 30px;
+      border-top: 5px solid var(--rojo);
+      box-shadow: 0 4px 20px rgba(0,0,0,.07);
+      transition: transform .3s;
+    }
+    .mv-card:hover { transform: translateY(-6px); }
+    .mv-card i { font-size: 2.2rem; color: var(--rojo); margin-bottom: 16px; }
+    .mv-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+    .mv-card p { color: var(--gris); line-height: 1.7; }
+ 
+   #productos { 
+     background: var(--blanco);
+     padding: 90px 40px;
+     text-align: center;
+   }
+    .productos-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 28px;
+    }
+    .producto-card {
+      background: var(--crema);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.08);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .producto-card:hover { transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,.15); }
+    .producto-card img {
+      width: 100%; height: 180px; object-fit: cover;
+    }
+    .producto-info { padding: 16px; }
+    .producto-info h4 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 6px; }
+    .producto-info p { font-size: .9rem; color: var(--gris); margin-bottom: 10px; }
+    .producto-precio {
+      display: inline-block;
+      background: var(--rojo);
+      color: var(--blanco);
+      padding: 4px 14px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: .95rem;
+    }
+ 
+    #proveedores { background: var(--crema); }
+    .proveedores-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 28px;
+      justify-items: center;
+    }
+    .proveedor-card { text-align: center; }
+    .proveedor-card img {
+      width: 150px; height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--dorado);
+      box-shadow: 0 4px 14px rgba(0,0,0,.12);
+    }
+    .proveedor-card h4 { margin-top: 12px; font-size: 1rem; font-weight: 700; }
+    .proveedor-card p { font-size: .85rem; color: var(--gris); }
+ 
+    #clientes { background: var(--blanco); }
+    .clientes-lista {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .cliente-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--crema);
+      padding: 30px 30px;
+      border-radius: 12px;
+      border-left: 4px solid var(--dorado);
+      transition: transform .3s;
+    }
+    .cliente-item:hover { transform: translateX(6px); }
+    .cliente-item img {
+      width: 80px; height: 80px;
+      border-radius: 25%;
+      object-fit: cover;
+      border: 2px solid var(--rojo);
+    }
+    .cliente-item i { font-size: 1.5rem; color: var(--rojo); }
+    .cliente-info h5 { font-size: 1rem; font-weight: 700; }
+    .cliente-info p { font-size: .82rem; color: var(--gris); }
+ 
+    #video-section {
+      background: var(--oscuro);
+      text-align: center;
+      padding: 70px 20px;
+    }
+    #video-section .section-title { color: var(--blanco); }
+    #video-section .divider { background: var(--rojo); }
+    .video-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,.5);
+    }
+    .video-wrapper video,
+    .video-wrapper iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+      border: none;
+    }
+ 
+ 
+    #galeria {
+      background: var(--crema);
+      overflow: hidden;
+    }
+    .galeria-track {
+      display: flex;
+      gap: 16px;
+      animation: slideGaleria 30s linear infinite;
+      width: max-content;
+    }
+    @keyframes slideGaleria {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .galeria-track img {
+      height: 220px;
+      width: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+ 
+    #contacto { background: var(--blanco); }
+    .contacto-grid {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+    .contacto-info { }
+    .contacto-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .contacto-dato {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      font-size: 1rem;
+      color: var(--gris);
+    }
+    .contacto-dato i { color: var(--rojo); font-size: 1.2rem; margin-top: 2px; }
+    .redes-sociales { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+    .red-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: none;
+      transition: opacity .3s, transform .3s;
+    }
+    .red-btn:hover { opacity: .85; transform: translateY(-3px); }
+    .red-facebook { background: #1877F2; color: #fff; }
+    .red-instagram { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); color: #fff; }
+    .red-whatsapp { background: #25D366; color: #fff; }
+    .red-tiktok    { background: #000; color: #fff; }
+ 
+    .mapa-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,.12);
+      height: 320px;
+    }
+    .mapa-wrap iframe { width: 100%; height: 100%; border: none; }
+ 
+    
+    footer {
+      background: var(--oscuro);
+      color: rgba(255,255,255,.7);
+      padding: 40px 40px 24px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 24px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--dorado);
+    }
+    .footer-lema {
+      font-style: italic;
+      font-size: 1rem;
+      color: rgba(255,255,255,.6);
+      max-width: 420px;
+      text-align: center;
+    }
+    .footer-lema strong { color: var(--dorado); display: block; font-style: normal; margin-top: 4px; }
+    .footer-redes { display: flex; gap: 14px; }
+    .footer-redes a {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blanco);
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background .3s;
+    }
+    .footer-redes a:hover { background: var(--rojo); }
+    .footer-bottom {
+      text-align: center;
+      font-size: .8rem;
+      color: rgba(255,255,255,.35);
+    }
+ 
+    #musica-ctrl {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 999;
+      background: var(--rojo);
+      color: var(--blanco);
+      border: none;
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,.3);
+      transition: background .3s;
+    }
+    #musica-ctrl:hover { background: var(--dorado); color: var(--oscuro); }
+    #musica-fondo { display: none; }
+ 
+   
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { ... }
+      .hamburger { display: flex; }
+      section { padding: 60px 20px; }
+      .quienes-grid, .mv-grid, .contacto-grid { grid-template-columns: 1fr; }
+      .quienes-foto-wrap { text-align: center; }
+      .footer-top { flex-direction: column; text-align: center; }
+      .footer-redes { justify-content: center; }
+    }
+    .categoria-bloque.oculto {
+  display: none !important;
+}
+#productos {
+  text-align: center;
+}
+
+.filtros {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.filtro-btn {
+  padding: 10px 28px;
+  border-radius: 100px;
+  border: 2px solid var(--rojo);
+  background: transparent;
+  color: var(--rojo);
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all .3s;
+}
+
+.filtro-btn.activo,
+.filtro-btn:hover {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.categoria-bloque {
+  max-width: 1100px;
+  margin: 0 auto 20px;
+  text-align: left;
+}
+
+.categoria-titulo {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: var(--oscuro);
+  margin: 30px 0 20px;
+  padding-bottom: 10px;
+  border-bottom: 3px solid var(--dorado);
+  text-align: left;
+}
+
+  </style>
+</head>
+<body>
+
+  <div id="loader-overlay">
+  <div class="loader-pizza">🍕</div>
+  <div class="loader-texto">Cargando...</div>
+  <div class="loader-barra-wrap">
+    <div class="loader-barra"></div>
+  </div>
+</div>
+ 
+  <div class="marquesina">
+    <span class="marquesina-track">
+      &nbsp;&nbsp;&nbsp;
+      🍕 Carnet: 0900-26-5608 &nbsp;|&nbsp; Alumno(a): JOSÉ LUIS JOCHOLÁ YOOL
+      &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp;
+      Carnet: 0900-26-5608 &nbsp;|&nbsp; Alumno(a): JOSÉ LUIS JOCHOLÁ YOOL
+      &nbsp;&nbsp;&nbsp;&bull;&nbsp;&nbsp;&nbsp;
+      Carnet: 0900-26-5608 &nbsp;|&nbsp; Alumno(a): JOSÉ LUIS JOCHOLÁ YOOL
+      &nbsp;&nbsp;&nbsp;
+    </span>
+  </div>
+ 
+  <nav>
+    <div class="nav-logo">🍕 Pizzería <span id="pizzeria">"LA REBANADOTA"</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#quienes">Quiénes Somos</a></li>
+      <li><a href="#mision">Misión &amp; Visión</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#proveedores">Proveedores</a></li>
+      <li><a href="#clientes">clientes</a></li>
+      <li><a href="#contacto">Contáctenos</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <section class="hero" id="inicio">
+    <div class="hero-badge">Auténtica Pizzería Artesanal</div>
+    <h1>Pizzería<br/><span>"LA REBANADOTA"</span></h1>
+    <p>
+      En "LA REBANADOTA" creemos que una buena pizza con un horno de leña, masa artesanal perfectamente 
+      horneada y los mejores ingredientes frescos para brindarte un sabor, calidad y una experiencia unica en cada 
+      mordida.
+    </p>
+    <a href="#productos" class="hero-btn">Ver nuestro menú 🍕</a>
+  </section>
+ 
+
+  <section id="quienes">
+    <h2 class="section-title">¿Quiénes <span>Somos?</span></h2>
+    <div class="divider"></div>
+    <div class="quienes-grid">
+      <div class="alumno-foto-wrap">
+        <img src="fotos varias/foto mia personal.png"
+             alt="Foto del alumno" class="alumno-foto" id="foto-alumno"/>
+        <p class="alumno-nombre">José Luis Jocholá Yool</p>
+        <p class="alumno-carnet">Carnet: 0900-26-5608</p>
+      </div>
+      <div class="quienes-texto">
+        <p>
+          "LA REBANADOTA" es una pizzería familiar que combina el auténtico sabor tradicional
+           de las pizzas artesanales con un estilo moderno y fresco, creando un ambiente 
+           ideal para disfrutar en familia, con amigos o en cualquier momento especial.
+           Cada una de nuestras pizzas es preparada en horno de leña con ingredientes
+           frescos y seleccionados cuidadosamente para brindar calidad, sabor y una 
+           experiencia inolvidable en cada rebanada.
+        </p>
+        <p>
+          Fundada en 2020 durante uno de los momentos más difíciles de la pandemia,
+          "LA REBANADOTA" nació como un pequeño proyecto artesanal creado con esfuerzo,
+          pasión y el sueño de salir adelante. Lo que comenzó como un local de pizza express
+          fue creciendo gracias al apoyo de la comunidad, evolucionando hasta convertirse 
+          en un lugar donde familias y amigos disfrutan pizzas hechas en horno de leña
+          con ingredientes frescos y mucho sabor.
+        </p>
+      </div>
+    </div>
+  </section>
+ 
+  <section id="mision">
+    <h2 class="section-title">Misión &amp; <span>Visión</span></h2>
+    <div class="divider"></div>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <i class="fas fa-bullseye"></i>
+        <h3>Nuestra Misión</h3>
+        <p>
+          Brindar a nuestros clientes una experiencia única a través de pizzas artesanales
+          preparadas en horno de leña, utilizando ingredientes frescos y de calidad, combinando
+          el sabor tradicional con un ambiente moderno, acogedor y lleno de pasión por la buena pizza.
+        </p>
+      </div>
+      <div class="mv-card">
+        <i class="fas fa-eye"></i>
+        <h3>Nuestra Visión</h3>
+        <p>
+          Convertirnos en una pizzería reconocida por la calidad de nuestras pizzas
+          artesanales hechas en horno de leña, destacando por nuestros sabores auténticos,
+          la excelencia en el servicio y la experiencia única que brindamos a cada cliente,
+          expandiéndonos gradualmente a nivel regional para en el futuro consolidarnos
+          como una marca reconocida a nivel nacional.
+        </p>
+      </div>
+    </div>
+  </section>
+ 
+ <section id="productos">
+  <h2 class="section-title">Nuestros <span>Productos</span></h2>
+  <div class="divider"></div>
+
+  <div class="filtros">
+    <button class="filtro-btn activo" onclick="filtrar('todas', this)">Todas</button>
+    <button class="filtro-btn" onclick="filtrar('clasicas', this)">Clásicas</button>
+    <button class="filtro-btn" onclick="filtrar('especiales', this)">Especiales</button>
+    <button class="filtro-btn" onclick="filtrar('gourmet', this)">Gourmet</button>
+    <button class="filtro-btn" onclick="filtrar('combos', this)">Combos</button>
+  </div>
+
+  <div class="categoria-bloque" data-cat="clasicas">
+    <span class="categoria-titulo">🍕 Clásicas</span>
+    <div class="productos-grid">
+
+      <div class="producto-card">
+        <img src="pizzas/margarita.png" alt="Margarita"/>
+        <div class="producto-info">
+          <h4>Margarita</h4>
+          <p>salsa de tomate, mozzarella fresca, albahaca y un toque de aceite de oliva</p>
+          <span class="producto-precio">Q 75.00</span>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <img src="pizzas/peperoni.png" alt="Pepperoni"/>
+        <div class="producto-info">
+          <h4>Pepperoni</h4>
+          <p>salsa de tomate, mozzarella y Pepperoni</p>
+          <span class="producto-precio">Q 65.00</span>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <img src="pizzas/hawaina.png" alt="Hawaiana"/>
+        <div class="producto-info">
+          <h4>Hawaiana</h4>
+          <p>salsa de tomate, mozzarella, jamón y piña</p>
+          <span class="producto-precio">Q 70.00</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="categoria-bloque" data-cat="especiales">
+    <span class="categoria-titulo">⭐ Especiales</span>
+    <div class="productos-grid">
+
+      <div class="producto-card">
+        <img src="pizzas/suprema.png" alt="Suprema"/>
+        <div class="producto-info">
+          <h4>Suprema</h4>
+          <p>salsa de tomate, mozzarella, Pepperoni, salchicha italiana, pimientos, cebolla, champiñones y aceitunas negras</p>
+          <span class="producto-precio">Q 95.00</span>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <img src="pizzas/barbacoa.png" alt="BBQ"/>
+        <div class="producto-info">
+          <h4>BBQ</h4>
+          <p>Salsa BBQ, mozzarella, pollo a la parrilla, cebolla morada y cilantro</p>
+          <span class="producto-precio">Q 100.00</span>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <img src="pizzas/la rebanadota especial.png" alt="La Rebanadota Especial"/>
+        <div class="producto-info">
+          <h4>"La Rebanadota" Especial</h4>
+          <p>Salsa de tomate, mozzarella, carne a la parrilla, pollo a la parrilla, Pepperoni, champiñones, pimientos, cebolla morada y aceitunas negras</p>
+          <span class="producto-precio">Q 125.00</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="categoria-bloque" data-cat="gourmet">
+    <span class="categoria-titulo">👨‍🍳 Gourmet</span>
+    <div class="productos-grid">
+
+      <div class="producto-card">
+        <img src="pizzas/4 quesos.png" alt="Cuatro Quesos"/>
+        <div class="producto-info">
+          <h4>Cuatro Quesos</h4>
+          <p>Mezcla de mozzarella, provolone, parmesano y gorgonzola con un toque de aceitede oliva</p>
+          <span class="producto-precio">Q 100.00</span>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <img src="pizzas/toscana.png" alt="Toscana"/>
+        <div class="producto-info">
+          <h4>Toscana</h4>
+          <p>salsa de tomate, mozzarella, tomates cherry, arúgula, jamón serrano y parmesano</p>
+          <span class="producto-precio">Q 95.00</span>
+        </div>
+      </div>
+
+      <div class="producto-card">
+        <img src="pizzas/alfredo.png" alt="Alfredo"/>
+        <div class="producto-info">
+          <h4>Alfredo</h4>
+          <p>salsa Alfredo, mozzarella, pollo a la parrilla, champiñones, y un toque de perejil</p>
+          <span class="producto-precio">Q 89.00</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+<div class="categoria-bloque" data-cat="combos">
+  <span class="categoria-titulo">🎁 Combos</span>
+  <div class="productos-grid">
+
+    <div class="producto-card">
+      <img src="pizzas/combo personal.png" alt="Combo Personal"/>
+      <div class="producto-info">
+        <h4>Combo Personal</h4>
+        <p>1 pizza personal de especial calsica + 1 bebida con refill+ 1 porción de pan de ajo artesanal</p>
+        <span class="producto-precio">Q 65.00</span>
+      </div>
+    </div>
+
+    <div class="producto-card">
+      <img src="pizzas/combo 4.png" alt="Combo Para 4"/>
+      <div class="producto-info">
+        <h4>Combo Para 4</h4>
+        <p>2 pizzas medianas elige entre las clasicas y las especiales + 4 bebidas con refill + palitos de queso</p>
+        <span class="producto-precio">Q 180.00</span>
+      </div>
+    </div>
+
+    <div class="producto-card">
+      <img src="pizzas/combo familiar.png" alt="Combo Familiar"/>
+      <div class="producto-info">
+        <h4>Combo Familiar</h4>
+        <p>1 pizza gigante "La Rebanadota" Especial + 1 pizza mediana clasica o gourmet + 6 bebidas con refill+ postre</p>
+        <span class="producto-precio">Q 250.00</span>
+      </div>
+    </div>
+
+    <div class="producto-card">
+      <img src="pizzas/mega banquete .png" alt="Combo Banquete"/>
+      <div class="producto-info">
+        <h4>Mega Banquete</h4>
+        <p>3 pizzas gigantes elige una de nuestas 3 categorias + 10 a 15 bebidas con refill+ ensalada + pan de ajo + postre</p>
+        <span class="producto-precio">Q 420.00</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+  <section id="video-section">
+    <h2 class="section-title" style="color:var(--blanco)">Conoce <span style="color:var(--dorado)">Nuestra Cocina</span></h2>
+    <div class="divider" style="background:var(--rojo)"></div>
+    <div class="video-wrapper">
+    
+      
+      <video controls muted loop style="background:#111">
+        <source src="video/5898071-uhd_4096_2160_30fps.mp4" type="video/mp4"/>
+        Tu navegador no soporta video.
+      </video>
+    </div>
+    
+  </section>
+ 
+  <section id="galeria" style="padding: 60px 0;">
+    <h2 class="section-title">Nuestra <span>Galería</span></h2>
+    <div class="divider"></div>
+    <div style="overflow:hidden;">
+      <div class="galeria-track" id="galeriaTrack">
+        <img src="fotos varias/mesero pizza.png" alt="Galería 1"/>
+        <img src="fotos varias/clientes comida.png" alt="Galería 2"/>
+        <img src="pizzas/barbacoa.png" alt="Galería 3"/>
+        <img src="fotos varias/area de cocina.png" alt="Galería 4"/>
+        <img src="pizzas/la rebanadota especial.png" alt="Galería 5"/>
+        <img src="fotos varias/horno.png" alt="Galería 6b"/>
+        <img src="pizzas/toscana.png" alt="Galería 7b"/>
+        <img src="fotos varias/local.png" alt="Galería 8b"/>
+        <img src="pizzas/suprema.png" alt="Galería 9b"/>
+        <img src="fotos varias/fachada pizza.png" alt="Galería 10b"/>
+        <img src="pizzas/margarita.png" alt="Galería 11b"/>
+        <img src="fotos varias/horno pizza.png" alt="Galería 12b"/>
+
+        <img src="fotos varias/mesero pizza.png" alt="Galería 1"/>
+        <img src="fotos varias/clientes comida.png" alt="Galería 2"/>
+        <img src="pizzas/barbacoa.png" alt="Galería 3"/>
+        <img src="fotos varias/area de cocina.png" alt="Galería 4"/>
+        <img src="pizzas/la rebanadota especial.png" alt="Galería 5"/>
+        <img src="fotos varias/horno.png" alt="Galería 6b"/>
+        <img src="pizzas/toscana.png" alt="Galería 7b"/>
+        <img src="fotos varias/local.png" alt="Galería 8b"/>
+        <img src="pizzas/suprema.png" alt="Galería 9b"/>
+        <img src="fotos varias/fachada pizza.png" alt="Galería 10b"/>
+        <img src="pizzas/margarita.png" alt="Galería 11b"/>
+        <img src="fotos varias/horno pizza.png" alt="Galería 12b"/>
+        
+      </div>
+    </div>
+  </section>
+ 
+ 
+  <section id="proveedores">
+    <h2 class="section-title">Nuestros <span>Proveedores</span></h2>
+    <div class="divider"></div>
+    <div class="proveedores-grid">
+ 
+      <div class="proveedor-card">
+        <img src="proveedores/curandero embutidos.png" alt="Proveedor 1"/>
+        <h4>Embutidos el Curandero</h4>
+        <p>Distribuidora oficial de carnes y embutidos de primera calidad</p>
+      </div>
+ 
+      <div class="proveedor-card">
+        <img src="proveedores/quesos.png" alt="Proveedor 2"/>
+        <h4>Wallace y Gromit Cheese, S.A.</h4>
+        <p>Proveedores oficiales de los mejores quesos para "LA REBANADOTA" </p>
+      </div>
+ 
+      <div class="proveedor-card">
+        <img src="proveedores/harina.png" alt="Proveedor 3"/>
+        <h4>Molino de viento</h4>
+        <p>Proveedor de harina de alta calidad, elaborada en molinos impulsados por viento para lograr masas artesanales perfectas.</p>
+      </div>
+
+      <div class="proveedor-card">
+        <img src="proveedores/leña.png" alt="Proveedor 4"/>
+        <h4>Leña del Maestro Roshi</h4>
+        <p>Leña seleccionada cuidadosamente para brindar el auténtico sabor artesanal de nuestro horno de leña.</p>
+      </div>
+    </div>
+
+  </section>
+ 
+  <section id="clientes">
+    <h2 class="section-title">Nuestros <span>Clientes</span></h2>
+    <div class="divider"></div>
+    <div class="clientes-lista">
+ 
+      <div class="cliente-item">
+        <img src="clientes/clientes marty y doc.jpg" alt="Cliente 1"/>
+        <div class="cliente-info">
+          <h5>Marty Mcfly y el DR. Emmet Brown</h5>
+          <p>⭐⭐⭐⭐⭐ Si vas a viajar en el tiempo, asegúrate de hacer una parada en "LA REBANADOTA".</p>
+        </div>
+      </div>
+ 
+      <div class="cliente-item">
+        <img src="clientes/los wilkerson.png" alt="Cliente 2"/>
+        <div class="cliente-info">
+          <h5>LA familia Wilkerson</h5>
+          <p>⭐⭐⭐⭐⭐ Recomendamos el mega banquete </p>
+        </div>
+      </div>
+ 
+      <div class="cliente-item">
+       <img src="clientes/chayanne.jpg" alt="Cliente 3"/>
+        <div class="cliente-info">
+          <h5>CHAYANNE</h5>
+          <p>⭐⭐⭐⭐⭐ Aprobado por chayanne</p>
+        </div>
+      </div>
+
+      <div class="cliente-item">
+       <img src="clientes/tony.png" alt="Cliente 4"/>
+        <div class="cliente-info">
+          <h5>Tony Soprano</h5>
+          <p>⭐⭐⭐⭐⭐ apesar de que soy italiano me encanto la pizza de este restaurante lo recomiendo</p>
+        </div>
+      </div>
+ 
+ 
+    </div>
+  </section>
+ 
+  <section id="contacto">
+    <h2 class="section-title">Contác<span>tenos</span></h2>
+    <div class="divider"></div>
+    <div class="contacto-grid">
+ 
+      <div class="contacto-info">
+        <h3>¿Dónde encontrarnos?</h3>
+ 
+        <div class="contacto-dato">
+          <i class="fas fa-map-marker-alt"></i>
+          <div>
+            <strong>Dirección</strong><br/>
+            3a. Avenida 9-00 zona 2, 01002 Interior Finca El Zapote, Guatemala 01002
+          </div>
+        </div>
+ 
+        <div class="contacto-dato">
+          <i class="fas fa-phone"></i>
+          <div>
+            <strong>Teléfono</strong><br/>
+            +502 1234-5678
+          </div>
+        </div>
+ 
+        <div class="contacto-dato">
+          <i class="fas fa-envelope"></i>
+          <div>
+            <strong>E-mail</strong><br/>
+            info@larebanadota.com
+          </div>
+        </div>
+ 
+          <div class="contacto-dato">
+          <i class="fas fa-clock"></i>
+          <div>
+            <strong>Horario</strong>
+            Miercoles – Domingo: 11:00 AM – 11:00 PM
+          </div>
+        </div>
+
+        <div style="margin-top: 28px;">
+          <img src="fotos varias/local.png" alt="Fachada La Rebanadota"
+           style="width: 100%; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,.15);"/>
+        </div>
+
+        <div class="redes-sociales">
+          <a href="https://www.facebook.com/u.marianogalvez/?locale=es_LA" target="_blank" class="red-btn red-facebook">
+            <i class="fab fa-facebook-f"></i> Facebook
+          </a>
+          <a href="https://www.instagram.com/marianogalvez?igsh=N2oxYmk1NXpzbG9v" target="_blank" class="red-btn red-instagram">
+            <i class="fab fa-instagram"></i> Instagram
+          </a>
+          <a href="https://www.tiktok.com/@u.marianogalvez?_r=1&_t=ZS-96jAcLPrJ48" target="_blank" class="red-btn red-tiktok">
+            <i class="fab fa-tiktok"></i> TikTok
+          </a>
+        </div>
+      </div>
+ 
+      <div class="mapa-wrap">
+        
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2295.1446261278975!2d-90.51492916044971!3d14.65833764602043!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8589a209e1ffbfdd%3A0x12b0303b26e4ecd6!2sUniversidad%20Mariano%20G%C3%A1lvez%20de%20Guatemala!5e0!3m2!1ses!2sus!4v1779947382478!5m2!1ses!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+
+        </iframe>
+      </div>
+ 
+    </div>
+  </section>
+ 
+  
+  <footer>
+    <div class="footer-top">
+      <div class="footer-logo">🍕 Pizzería "LA REBANADOTA"</div>
+ 
+      <div class="footer-lema">
+        Universidad Mariano Gálvez de Guatemala
+        <strong>“Y conoceréis la verdad y la verdad os hará libres”.</strong>
+        <strong>“Juan 8:32”.</strong>
+      </div>
+ 
+      <div class="footer-redes">
+        <a href="https://www.facebook.com/u.marianogalvez/?locale=es_LA" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/marianogalvez?igsh=N2oxYmk1NXpzbG9v" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.tiktok.com/@u.marianogalvez?_r=1&_t=ZS-96jAcLPrJ48" target="_blank"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Pizzería LA REBANADOTA &mdash; Elaborado por José Luis Jocholá Yool &mdash; UMG
+    </div>
+  </footer>
+ 
+  <audio id="musica-fondo" loop>
+    <source src="musica/Colette Shows Him Le Ropes.mp3" type="audio/mpeg"/>
+  </audio>
+  <button id="musica-ctrl" title="Reproducir/Pausar música" onclick="toggleMusica()">
+    <i class="fas fa-music" id="musica-icono"></i>
+  </button>
+ 
+  <script>
+    
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+ 
+    const audio = document.getElementById('musica-fondo');
+    const icono = document.getElementById('musica-icono');
+    let reproduciendo = false;
+ 
+    function toggleMusica() {
+      if (reproduciendo) {
+        audio.pause();
+        icono.className = 'fas fa-music';
+      } else {
+        audio.volume = 0.10; 
+        audio.play().catch(() => {}); 
+        icono.className = 'fas fa-pause';
+      }
+      reproduciendo = !reproduciendo;
+    }
+ 
+    const secciones = document.querySelectorAll('section[id], section.hero');
+    const navLinks  = document.querySelectorAll('.nav-links a');
+    const observer  = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(a => a.style.color = '');
+          const activo = document.querySelector(`.nav-links a[href="#${entry.target.id}"]`);
+          if (activo) activo.style.color = 'var(--dorado)';
+        }
+      });
+    }, { threshold: 0.35 });
+    secciones.forEach(s => observer.observe(s));
+ 
+    navLinks.forEach(a => a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    }));
+    
+    window.addEventListener('load', function() {
+  setTimeout(function() {
+    var overlay = document.getElementById('loader-overlay');
+    overlay.classList.add('oculto');
+    setTimeout(function() {
+      overlay.style.display = 'none';
+    }, 700);
+  }, 2200);
+});
+
+function filtrar(cat, btn) {
+  document.querySelectorAll('.filtro-btn').forEach(function(b) {
+    b.classList.remove('activo');
+  });
+  btn.classList.add('activo');
+  document.querySelectorAll('.categoria-bloque').forEach(function(bloque) {
+    if (cat === 'todas' || bloque.dataset.cat === cat) {
+      bloque.classList.remove('oculto');
+    } else {
+      bloque.classList.add('oculto');
+    }
+  });
+}
+  </script>
+ 
+</body>
+</html>
